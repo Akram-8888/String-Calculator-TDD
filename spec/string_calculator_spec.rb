@@ -6,4 +6,9 @@ RSpec.describe StringCalculator do
       expect(calc.add("")).to eq(0)
     end
   end
+
+  it "returns the number itself for a single number input" do
+    calc = StringCalculator.new
+    expect(calc.add("1")).to eq(1)
+  end
 end
