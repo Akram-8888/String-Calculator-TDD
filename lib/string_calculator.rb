@@ -9,6 +9,13 @@ class StringCalculator
       numbers = string_numbers
       delimiters = [",", "\n"]
     end
-    string_numbers.split(Regexp.union(delimiters)).map(&:to_i).sum
+    values = numbers.split(Regexp.union(delimiters)).map(&:to_i)
+    negatives = values.select { |n| n < 0 }
+
+    if negatives.any?
+      raise "negative numbers not allowed: #{negatives.join(',')}"
+    end
+
+    values.sum
   end
 end
