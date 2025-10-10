@@ -32,5 +32,10 @@ RSpec.describe StringCalculator do
         calc.add("1,-2,3,-4")
       }.to raise_error("negative numbers not allowed: -2,-4")
     end
+
+    it "supports multi-character custom delimiters like [***]" do
+      calc = StringCalculator.new
+      expect(calc.add("//[***]\n1***2***3")).to eq(6)
+    end
   end
 end
