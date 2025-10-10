@@ -8,14 +8,14 @@ class StringCalculator
         delimiters = delimiter_line.scan(/\[(.*?)\]/).flatten
       else
         custom_delimiter = delimiter_line[2]
-        delimiters = [custom_delimiter]
+        delimiters = [ custom_delimiter ]
       end
     else
       numbers = string_numbers
       delimiters = []
     end
 
-    delimiters += [",", "\n"]
+    delimiters += [ ",", "\n" ]
 
     values = numbers.split(Regexp.union(delimiters)).map(&:to_i)
     negatives = values.select { |n| n < 0 }
